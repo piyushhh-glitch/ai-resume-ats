@@ -1,6 +1,5 @@
-from re import S
 from typing import Any,Dict,List,Optional
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 
 class ComponentScores(BaseModel):
     formatting: float
@@ -9,7 +8,7 @@ class ComponentScores(BaseModel):
     skill_validation: float
     ats_compatibility: float
 
-class JDComparision(BaseModel):
+class JDComparison(BaseModel):
     match_percentage: float
     semantic_similarity: float
     matched_keywords:List[str]
@@ -17,31 +16,32 @@ class JDComparision(BaseModel):
     skills_gap:List[str]
 
 class SkillValidationDetails(BaseModel):
-    validated=List[Dict[str,Any]]=[]
+    validated:List[Dict[str,Any]]=[]
     unvalidated:List[str]=[]
     total:int=0
     validated_count:int=0
     validated_pct:float=0.0
+    
 
 class IssueDetail(BaseModel):
     issue_title:str
     severity_level:str
     ats_impact:str
-    explaination:str
+    explanation:str
     where_it_appears: str
     how_to_fix:str
     action_items:List[str]=[]
-    example_improvement=str
+    example_improvement:str
 
-class AnlysisResponse(BaseModel):
+class AnalysisResponse(BaseModel):
     ATS_score:float
     component_scores:ComponentScores
-    issue_summary=List[str]
-    detailed_feedback=List[IssueDetail]
-    jd_match_analysis:Optional[JDComparision]=None
+    issues_summary:List[str]
+    detailed_feedback:List[IssueDetail]
+    jd_match_analysis:Optional[JDComparison]=None
     skill_validation_details:Optional[SkillValidationDetails]=None
 
-    ats_score=float
+    ats_score:float
     keyword_match:float=0.0
     missing_keywords: List[str] = []
     matched_keywords: List[str] = []
