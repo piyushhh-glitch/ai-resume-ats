@@ -1,5 +1,4 @@
 import io 
-from itsdangerous import NoneAlgorithm
 import magic # To check wether the file is pdf or not
 from typing import Tuple,Optional
 
@@ -40,7 +39,7 @@ def validate_file(file_data:bytes,filename:str)->Tuple[bool,str,Optional[str]]:
         ),None
 
     if file_size_bytes==0:
-        return False,'Upload file is empty...Please check the file your have uplaoded and try again!'
+        return False,'Upload file is empty...Please check the file your have uplaoded and try again!',None
 
     try:
         mime_type=magic.from_buffer(file_data,mime=True)
@@ -70,7 +69,7 @@ def _extract_pdf_hyperlinks(file_data:bytes) -> str:
                     if annot.get('/Subtype')!='/Link':
                         continue
                     action=annot.get('/A',{})
-                    uri=action=action.get('/URI','')
+                    uri=action.get('/URI','')
                     if uri and isinstance(uri,(str,bytes)):
                         #PyPDF2 may return bytes for URI Values
                         if isinstance(uri,bytes):
